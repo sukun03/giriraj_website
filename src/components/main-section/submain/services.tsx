@@ -1,10 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 
-import hostel1 from "../../../assets/hostel-hero-1.jpg";
-import hostel2 from "../../../assets/hostel-hero-2.jpg";
-import hostel3 from "../../../assets/hostel-hero-3.jpg";
-
 export const Services = () => {
   const Servicesdata = [
     {
@@ -21,7 +17,23 @@ export const Services = () => {
     },
   ];
 
-  const images = [hostel1, hostel2, hostel3];
+  const images = [
+    {
+      src: "/images/hostel-hero-1-720.webp",
+      srcSet:
+        "/images/hostel-hero-1-720.webp 720w, /images/hostel-hero-1-960.webp 960w, /images/hostel-hero-1-1600.webp 1600w",
+    },
+    {
+      src: "/images/hostel-hero-2-720.webp",
+      srcSet:
+        "/images/hostel-hero-2-720.webp 720w, /images/hostel-hero-2-960.webp 960w, /images/hostel-hero-2-1600.webp 1600w",
+    },
+    {
+      src: "/images/hostel-hero-3-720.webp",
+      srcSet:
+        "/images/hostel-hero-3-720.webp 720w, /images/hostel-hero-3-960.webp 960w, /images/hostel-hero-3-1600.webp 1600w",
+    },
+  ];
 
   const [currentImage, setCurrentImage] = useState(0);
 
@@ -47,7 +59,7 @@ export const Services = () => {
       className="flex w-full justify-between gap-5 flex-col"
     >
       {/* Left: Food information */}
-      <div className="flex w-[50%] flex-col gap-5">
+      <div className="flex w-full lg:w-[50%] flex-col gap-5">
         <p className="border border-black/30 text-[#667085] p-2 rounded-full w-fit">
           Daily Meals
         </p>
@@ -56,13 +68,13 @@ export const Services = () => {
           A Taste of Home
         </h2>
       </div>
-      <div className="flex justify-between">
+      <div className="flex flex-col lg:flex-row justify-between gap-5">
         {/* Three service cards */}
-        <div className="flex flex-col gap-2">
+        <div className="flex w-full max-w-[40rem] flex-col gap-2">
           {Servicesdata.map((items, index) => (
             <article
               key={index}
-              className="bg-white border border-black/40 w-[40rem] p-2 rounded-[10px]"
+              className="bg-white border border-black/40 w-full max-w-[40rem] p-2 rounded-[10px]"
             >
               <h3 className="text-[18px]">{items.heading}</h3>
               <p className="text-[15px] text-black/60">{items.para}</p>
@@ -73,13 +85,17 @@ export const Services = () => {
         {/* Right: Automatic image slider */}
         <div
           ref={containerRef}
-          className="relative w-[50rem] h-[fit] overflow-hidden rounded-[20px]"
+          className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] lg:aspect-auto lg:w-[50rem]"
         >
           <AnimatePresence initial={false} mode="sync">
             <motion.img
               key={currentImage}
-              src={images[currentImage]}
-              alt={`PG food and dining facilities - image ${currentImage + 1}`}
+              src={images[currentImage].src}
+              srcSet={images[currentImage].srcSet}
+              sizes="(min-width: 1024px) 50rem, calc(100vw - 2rem)"
+              width={1600}
+              height={1067}
+              alt={`PG accommodation interior - image ${currentImage + 1}`}
               loading="lazy"
               decoding="async"
               className="absolute inset-0 h-full w-full object-cover"

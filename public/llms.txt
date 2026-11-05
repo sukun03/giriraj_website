@@ -1,0 +1,12 @@
+# Giriraj PG Stay
+
+> Giriraj PG Stay offers comfortable PG accommodation in Ahmedabad near ISKCON Temple and Judges Bunglow Road, with room options and daily meals.
+
+The website is a single-page overview for prospective residents. It includes information about the accommodation, room-sharing options, daily meals, and an enquiry form. The site does not publish AI agents or public agent tools.
+
+## Website
+
+- [Home](/): Introduction to Giriraj PG Stay and the accommodation.
+- [About](/#about): About the stay and its resident-focused approach.
+- [Rooms](/#rooms): Available room-sharing options.
+- [Daily meals](/#food-services-heading): Food and meal information.

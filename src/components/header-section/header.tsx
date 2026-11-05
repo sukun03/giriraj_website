@@ -1,12 +1,13 @@
-import { Dropdown, Button } from "antd";
+import { Button } from "antd";
 import { MenuOutlined } from "@ant-design/icons";
-import { useRef } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 
-import pgimghero from "../../assets/pgimghero.png";
-import hostel1 from "../../assets/hostel-hero-1.jpg";
-import hostel2 from "../../assets/hostel-hero-2.jpg";
-import hostel3 from "../../assets/hostel-hero-3.jpg";
+const MobileNavigation = lazy(() =>
+  import("./mobile-navigation").then((module) => ({
+    default: module.MobileNavigation,
+  })),
+);
 
 interface HeaderProps {
   setIsEnquiryOpen: (isOpen: boolean) => void;
@@ -14,6 +15,7 @@ interface HeaderProps {
 
 export const Header = ({ setIsEnquiryOpen }: HeaderProps) => {
   const heroRef = useRef<HTMLDivElement>(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   // Track hero section scroll progress
   const { scrollYProgress } = useScroll({
@@ -38,80 +40,109 @@ export const Header = ({ setIsEnquiryOpen }: HeaderProps) => {
 
   const images = [
     {
-      src: hostel1,
+      src: "/images/hostel-hero-1-720.webp",
+      srcSet:
+        "/images/hostel-hero-1-360.webp 360w, /images/hostel-hero-1-720.webp 720w",
       alt: "PG bedroom",
+      width: 720,
+      height: 480,
       y: card1Y,
       opacity: card1Opacity,
       scale: card1Scale,
     },
     {
-      src: hostel2,
+      src: "/images/hostel-hero-2-720.webp",
+      srcSet:
+        "/images/hostel-hero-2-360.webp 360w, /images/hostel-hero-2-720.webp 720w",
       alt: "PG accommodation",
+      width: 720,
+      height: 480,
       y: card2Y,
       opacity: card2Opacity,
       scale: card2Scale,
     },
     {
-      src: hostel3,
+      src: "/images/hostel-hero-3-720.webp",
+      srcSet:
+        "/images/hostel-hero-3-360.webp 360w, /images/hostel-hero-3-720.webp 720w",
       alt: "Hostel room",
+      width: 720,
+      height: 481,
       y: card3Y,
       opacity: card3Opacity,
       scale: card3Scale,
     },
   ];
 
-  const items = [
-    { key: "1", label: <a href="#">Home</a> },
-    { key: "2", label: <a href="#">Properties</a> },
-    { key: "3", label: <a href="#">Services</a> },
-  ];
-
   return (
-    <div ref={heroRef} className="relative w-full min-h-screen">
+    <div id="home" ref={heroRef} className="relative w-full min-h-screen">
       {/* Background Image */}
       <div className="absolute inset-0 overflow-hidden z-0">
-        {" "}
         <img
           className="w-full h-full object-cover"
-          src={pgimghero}
-          alt="Giriraj PG Stay"
+          src="/images/pgimghero.webp"
+          srcSet="/images/pgimghero-720.webp 720w, /images/pgimghero-1280.webp 1280w, /images/pgimghero.webp 1672w"
+          sizes="100vw"
+          alt=""
+          width={1672}
+          height={941}
+          loading="eager"
+          decoding="async"
+          fetchPriority="low"
         />
       </div>
 
       {/* Navigation */}
-      <nav className="w-[80%] max-w-[1000px] top-3 left-1/2 -translate-x-1/2 absolute bg-white text-black flex items-center justify-between gap-2 lg:px-10 lg:py-0 px-5 py-2 rounded-[10px] z-30 shadow-md">
-        <h1 className="lg:text-3xl pt-3 text-[20px] font-bold leading-none m-0 flex items-center">
+      <nav aria-label="Main navigation" className="w-[80%] max-w-[1000px] top-3 left-1/2 -translate-x-1/2 absolute bg-white text-black flex items-center justify-between gap-2 lg:px-10 lg:py-0 px-5 py-2 rounded-[10px] z-30 shadow-md">
+        <span className="lg:text-3xl pt-3 text-[20px] font-bold leading-none m-0 flex items-center">
           Giriraj<span className="text-orange-400">.</span>
-        </h1>
+        </span>
 
         {/* Desktop Navigation */}
         <div className="hidden md:flex text-[15px] lg:text-[20px] items-center gap-5">
-          <a href="#" className="hover:text-orange-400 transition-colors">
+          <a href="#home" className="hover:text-orange-400 transition-colors">
             Home
           </a>
 
-          <a href="#" className="hover:text-orange-400 transition-colors">
+          <a href="#about" className="hover:text-orange-400 transition-colors">
             About
           </a>
 
-          <a href="#" className="hover:text-orange-400 transition-colors">
+          <a href="#food-services-heading" className="hover:text-orange-400 transition-colors">
             Food
           </a>
         </div>
 
         {/* Mobile Navigation */}
         <div className="md:hidden">
-          <Dropdown
-            menu={{ items }}
-            trigger={["click"]}
-            placement="bottomRight"
-          >
+          {isMobileMenuOpen ? (
+            <Suspense
+              fallback={
+                <Button
+                  aria-label="Open navigation menu"
+                  aria-expanded="true"
+                  type="text"
+                  icon={<MenuOutlined className="!text-black" />}
+                  className="!text-xl"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                />
+              }
+            >
+              <MobileNavigation
+                open={isMobileMenuOpen}
+                onOpenChange={setIsMobileMenuOpen}
+              />
+            </Suspense>
+          ) : (
             <Button
+              aria-label="Open navigation menu"
+              aria-expanded="false"
               type="text"
               icon={<MenuOutlined className="!text-black" />}
               className="!text-xl"
+              onClick={() => setIsMobileMenuOpen(true)}
             />
-          </Dropdown>
+          )}
         </div>
 
         {/* Book Now */}
@@ -131,7 +162,7 @@ export const Header = ({ setIsEnquiryOpen }: HeaderProps) => {
         <p className="text-[15px] sm:text-[20px] lg:text-[25px] font-semibold gap-2 flex flex-wrap items-center justify-center mb-5">
           <strong>GIRIRAJ PG STAY</strong>
 
-          <cite className="bg-green-500 text-white p-2 rounded-[20px] not-italic">
+          <cite className="bg-green-800 text-white p-2 rounded-[20px] not-italic">
             Comfortable Living
           </cite>
         </p>
@@ -171,7 +202,7 @@ export const Header = ({ setIsEnquiryOpen }: HeaderProps) => {
 
       {/* Scroll Animated Image Cards */}
       <div className="absolute bottom-1 left-0 w-full flex justify-center items-center gap-5 sm:gap-8 lg:gap-10 px-4 z-20 pointer-events-none">
-        {images.map((image) => (
+        {images.map((image, index) => (
           <motion.div
             key={image.src}
             style={{
@@ -183,7 +214,14 @@ export const Header = ({ setIsEnquiryOpen }: HeaderProps) => {
           >
             <img
               src={image.src}
+              srcSet={image.srcSet}
+              sizes="(min-width: 1024px) 235px, (min-width: 640px) 170px, 110px"
               alt={image.alt}
+              width={image.width}
+              height={image.height}
+              loading="eager"
+              decoding="async"
+              fetchPriority={index === 0 ? "high" : "auto"}
               className="rounded-[20px] shadow-[0px_5px_20px_rgba(0,0,0,0.4)] h-[130px] w-[110px] sm:h-[180px] sm:w-[170px] lg:h-[200px] lg:w-[235px] object-cover"
             />
           </motion.div>

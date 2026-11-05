@@ -1,4 +1,3 @@
-import { TextAnimate } from "react-text-animator";
 import { StarOutlined } from "@ant-design/icons";
 import { useEffect, useRef } from "react";
 import {
@@ -57,7 +56,12 @@ export const AboutUs = () => {
       animate: true,
       heading: "Customer Satisfaction",
       para: "Our clients come back and bring others. That says more than we ever could.",
-      img: <StarOutlined className="text-[30px] text-orange-400" />,
+      img: (
+        <StarOutlined
+          aria-hidden="true"
+          className="text-[30px] text-orange-400"
+        />
+      ),
     },
     {
       Lable: "24/7",
@@ -74,23 +78,30 @@ export const AboutUs = () => {
   ];
 
   return (
-    <div className="w-full flex flex-col gap-10">
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="w-full flex flex-col gap-10"
+    >
       {/* about us */}
 
       <div className="z-10 flex flex-col items-center justify-center gap-6">
-        <h4 className="rounded-[20px] justify-self-center text-[15px] text-[#667085] border border-[#667085] w-fit p-2 px-4 font-bold mb-4">
+        <h2
+          id="about-heading"
+          className="rounded-[20px] justify-self-center text-[15px] text-[#667085] border border-[#667085] w-fit p-2 px-4 font-bold mb-4"
+        >
           About Us
-        </h4>
+        </h2>
 
-        <div className="text-center w-[60%] text-[35px]">
-          <TextAnimate animation="typewriter" duration={5}>
-            Finding a place to stay is personal. That's why we keep things
-            comfortable, affordable, and focused entirely on you. No unnecessary
-            complications, just a place you can call home.
-          </TextAnimate>
+        <div className="text-center w-full sm:w-[60%] text-[clamp(1.5rem,2.5vw,2.1875rem)]">
+          Finding a place to stay is personal. Near ISKCON Temple and Judges
+          Bunglow Road, Giriraj PG Stay offers comfortable, affordable PG
+          accommodation in Ahmedabad, with access to Satellite, Bodakdev,
+          Rajpath Club, and SG Highway. No unnecessary complications, just a
+          place you can call home.
         </div>
 
-        <div className="flex gap-4 justify-center">
+        <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center">
           {card.map((item, index) => (
             <div
               key={index}
@@ -117,6 +128,6 @@ export const AboutUs = () => {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };

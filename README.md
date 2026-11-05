@@ -1,5 +1,9 @@
 # React + TypeScript + Vite
 
+## Production SEO URL
+
+Set `VITE_SITE_URL` to the canonical website origin (scheme and domain only, without a path) in the production build environment. When configured, the production build adds the canonical and absolute social-sharing URLs and writes `sitemap.xml` plus a `robots.txt` sitemap reference. If the origin is not configured, those domain-dependent URLs are intentionally omitted rather than guessed.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
